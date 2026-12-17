@@ -1,0 +1,1390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyFlow - Smart Study Management</title>
+
+<!-- Professional Icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary:#6558e8;
+    --primary-light:#efedff;
+    --bg:#f5f6fb;
+    --card:#ffffff;
+    --text:#202638;
+    --muted:#8991a3;
+    --border:#e9eaf1;
+    --sidebar:#ffffff;
+    --success:#16a879;
+    --danger:#ef5555;
+}
+
+.dark {
+    --bg:#111827;
+    --card:#1f2937;
+    --text:#f9fafb;
+    --muted:#a1aab9;
+    --border:#374151;
+    --sidebar:#1f2937;
+    --primary-light:#38325f;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s;
+}
+
+button {
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.app {
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width:255px;
+    background:var(--sidebar);
+    border-right:1px solid var(--border);
+    padding:28px 20px;
+    position:fixed;
+    height:100vh;
+    z-index:10;
+}
+
+.logo {
+    font-size:24px;
+    font-weight:800;
+    color:var(--primary);
+    margin-bottom:45px;
+}
+
+.logo span {
+    color:var(--text);
+}
+
+.logo i {
+    margin-right:8px;
+}
+
+.menu-title {
+    color:var(--muted);
+    font-size:11px;
+    font-weight:700;
+    margin:25px 10px 14px;
+    letter-spacing:1.5px;
+}
+
+.nav {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.nav a {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px;
+    border-radius:10px;
+    text-decoration:none;
+    color:var(--muted);
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.nav a i {
+    width:20px;
+    font-size:17px;
+    text-align:center;
+}
+
+.nav a:hover,
+.nav a.active {
+    background:var(--primary-light);
+    color:var(--primary);
+}
+
+.nav a:hover {
+    transform:translateX(3px);
+}
+
+/* MAIN */
+
+.main {
+    margin-left:255px;
+    width:calc(100% - 255px);
+    padding:30px 38px;
+}
+
+.topbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.topbar h2 {
+    font-size:24px;
+    font-weight:700;
+}
+
+.profile {
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.profile-info {
+    font-size:13px;
+    font-weight:600;
+}
+
+.profile-info span {
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:4px;
+}
+
+.theme-btn {
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--text);
+    width:42px;
+    height:42px;
+    border-radius:10px;
+}
+
+/* WELCOME */
+
+.welcome {
+    background:linear-gradient(120deg,#6558e8,#9284ff);
+    color:white;
+    padding:38px;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:25px;
+    overflow:hidden;
+}
+
+.welcome h1 {
+    font-size:29px;
+    margin-bottom:12px;
+}
+
+.welcome p {
+    opacity:.9;
+    font-size:14px;
+    line-height:1.7;
+}
+
+.welcome-icon {
+    font-size:75px;
+    opacity:.85;
+    margin-right:25px;
+}
+
+/* STAT CARDS */
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:23px;
+}
+
+.stat-icon {
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--primary-light);
+    color:var(--primary);
+    font-size:21px;
+    border-radius:12px;
+    margin-bottom:17px;
+}
+
+.stat-value {
+    font-size:27px;
+    font-weight:800;
+    margin-bottom:7px;
+}
+
+.muted {
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* CONTENT */
+
+.content-grid {
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:22px;
+}
+
+.section-title {
+    font-size:17px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.section-title i {
+    color:var(--primary);
+    margin-right:8px;
+}
+
+/* SUBJECTS */
+
+.subject {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin:22px 0;
+}
+
+.subject-info {
+    width:100%;
+}
+
+.subject-name {
+    font-size:14px;
+    font-weight:600;
+}
+
+.progress {
+    height:8px;
+    background:var(--border);
+    border-radius:20px;
+    margin-top:10px;
+    overflow:hidden;
+}
+
+.progress div {
+    height:100%;
+    background:var(--primary);
+    border-radius:20px;
+}
+
+.progress-number {
+    font-size:12px;
+    color:var(--muted);
+    margin-top:6px;
+}
+
+/* TIMER */
+
+.timer {
+    text-align:center;
+    padding:15px 0;
+}
+
+.timer-icon {
+    font-size:32px;
+    color:var(--primary);
+}
+
+.timer h1 {
+    font-size:55px;
+    letter-spacing:3px;
+    margin:22px 0;
+}
+
+.btn {
+    background:var(--primary);
+    color:white;
+    border:0;
+    padding:12px 18px;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:600;
+    margin:4px;
+    transition:.2s;
+}
+
+.btn:hover {
+    opacity:.85;
+    transform:translateY(-2px);
+}
+
+.btn.secondary {
+    background:var(--primary-light);
+    color:var(--primary);
+}
+
+.btn.danger {
+    background:#ffeaea;
+    color:var(--danger);
+}
+
+/* TASKS */
+
+.task {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:15px 0;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+}
+
+.task input {
+    accent-color:var(--primary);
+    width:17px;
+    height:17px;
+}
+
+.task span {
+    flex:1;
+}
+
+.task.done span {
+    text-decoration:line-through;
+    color:var(--muted);
+}
+
+.delete {
+    background:none;
+    border:none;
+    color:var(--danger);
+    font-size:16px;
+    padding:5px;
+}
+
+/* INPUTS */
+
+input,textarea {
+    width:100%;
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--bg);
+    color:var(--text);
+    margin:8px 0;
+    outline:none;
+    font-size:13px;
+}
+
+input:focus,textarea:focus {
+    border-color:var(--primary);
+}
+
+.add-form {
+    margin-top:25px;
+    border-top:1px solid var(--border);
+    padding-top:20px;
+}
+
+.add-form h3 {
+    font-size:15px;
+    margin-bottom:10px;
+}
+
+/* NOTES */
+
+.notes-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:17px;
+    margin-top:20px;
+}
+
+.note {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.note h3 {
+    font-size:16px;
+    margin-bottom:12px;
+}
+
+/* PAGE NAVIGATION */
+
+.page {
+    display:none;
+}
+
+.page.active {
+    display:block;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align:center;
+    margin-top:40px;
+    padding:20px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .stats {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .content-grid {
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        position:relative;
+        width:100%;
+        height:auto;
+        padding:15px;
+        border-right:0;
+        border-bottom:1px solid var(--border);
+    }
+
+    .logo {
+        margin-bottom:15px;
+    }
+
+    .menu-title {
+        display:none;
+    }
+
+    .nav {
+        flex-direction:row;
+        overflow-x:auto;
+    }
+
+    .nav a {
+        white-space:nowrap;
+        padding:11px;
+    }
+
+    .main {
+        margin:0;
+        width:100%;
+        padding:18px;
+    }
+
+    .topbar h2 {
+        font-size:19px;
+    }
+
+    .welcome {
+        padding:24px;
+    }
+
+    .welcome h1 {
+        font-size:21px;
+    }
+
+    .welcome-icon {
+        font-size:42px;
+        margin:0;
+    }
+
+    .stats {
+        gap:10px;
+    }
+
+    .card {
+        padding:17px;
+    }
+
+    .stat-value {
+        font-size:22px;
+    }
+
+    .notes-grid {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        Study<span>Flow</span>
+    </div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <nav class="nav">
+
+        <a class="active" onclick="showPage('dashboard',this)">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <a onclick="showPage('subjects',this)">
+            <i class="fa-solid fa-book-open"></i>
+            Subjects
+        </a>
+
+        <a onclick="showPage('tasks',this)">
+            <i class="fa-solid fa-list-check"></i>
+            My Tasks
+        </a>
+
+        <a onclick="showPage('notes',this)">
+            <i class="fa-solid fa-note-sticky"></i>
+            My Notes
+        </a>
+
+        <a onclick="showPage('timer',this)">
+            <i class="fa-solid fa-stopwatch"></i>
+            Study Timer
+        </a>
+
+    </nav>
+
+    <div class="menu-title">PREFERENCES</div>
+
+    <nav class="nav">
+        <a onclick="toggleTheme()">
+            <i class="fa-solid fa-moon"></i>
+            Dark Mode
+        </a>
+    </nav>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <header class="topbar">
+
+        <h2 id="pageTitle">Dashboard</h2>
+
+        <div class="profile">
+
+            <div class="profile-info">
+                Student
+                <span>Welcome to StudyFlow</span>
+            </div>
+
+            <button class="theme-btn" onclick="toggleTheme()">
+                <i class="fa-solid fa-circle-half-stroke"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="page active">
+
+        <div class="welcome">
+
+            <div>
+                <h1>Welcome Back, Student! 👋</h1>
+
+                <p>
+                    Your learning journey starts with one small step.
+                    Stay focused and achieve your academic goals.
+                </p>
+            </div>
+
+            <div class="welcome-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+
+                <div class="stat-value" id="subjectCount">0</div>
+                <div class="muted">Total Subjects</div>
+            </div>
+
+
+            <div class="card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div class="stat-value" id="taskCount">0</div>
+                <div class="muted">Completed Tasks</div>
+            </div>
+
+
+            <div class="card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div class="stat-value" id="studyHours">0 min</div>
+                <div class="muted">Study Time</div>
+            </div>
+
+
+            <div class="card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+
+                <div class="stat-value" id="noteCount">0</div>
+                <div class="muted">Saved Notes</div>
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD CONTENT -->
+
+        <div class="content-grid">
+
+            <div class="card">
+
+                <h3 class="section-title">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Subject Progress
+                </h3>
+
+                <div id="dashboardSubjects"></div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3 class="section-title">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    Quick Study Timer
+                </h3>
+
+                <div class="timer">
+
+                    <div class="muted">Focus Session</div>
+
+                    <h1 id="dashClock">25:00</h1>
+
+                    <button class="btn" onclick="startTimer()">
+                        <i class="fa-solid fa-play"></i> Start
+                    </button>
+
+                    <button class="btn secondary" onclick="pauseTimer()">
+                        <i class="fa-solid fa-pause"></i> Pause
+                    </button>
+
+                    <button class="btn secondary" onclick="resetTimer()">
+                        <i class="fa-solid fa-rotate-right"></i> Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SUBJECTS -->
+
+    <section id="subjects" class="page">
+
+        <div class="card">
+
+            <h3 class="section-title">
+                <i class="fa-solid fa-book-open"></i>
+                Manage Your Subjects
+            </h3>
+
+            <div id="subjectList"></div>
+
+            <div class="add-form">
+
+                <h3>Add New Subject</h3>
+
+                <input id="subjectInput"
+                       placeholder="Enter subject name">
+
+                <button class="btn" onclick="addSubject()">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Subject
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TASKS -->
+
+    <section id="tasks" class="page">
+
+        <div class="card">
+
+            <h3 class="section-title">
+                <i class="fa-solid fa-list-check"></i>
+                Daily Study Tasks
+            </h3>
+
+            <div id="taskList"></div>
+
+            <div class="add-form">
+
+                <h3>Add New Task</h3>
+
+                <input id="taskInput"
+                       placeholder="What do you need to study?">
+
+                <button class="btn" onclick="addTask()">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Task
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- NOTES -->
+
+    <section id="notes" class="page">
+
+        <div class="card">
+
+            <h3 class="section-title">
+                <i class="fa-solid fa-note-sticky"></i>
+                Create Study Notes
+            </h3>
+
+            <input id="noteTitle"
+                   placeholder="Enter note title">
+
+            <textarea id="noteContent"
+                      rows="5"
+                      placeholder="Write your study notes here..."></textarea>
+
+            <button class="btn" onclick="addNote()">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Note
+            </button>
+
+        </div>
+
+        <div class="notes-grid" id="notesList"></div>
+
+    </section>
+
+
+    <!-- TIMER -->
+
+    <section id="timer" class="page">
+
+        <div class="card">
+
+            <h3 class="section-title">
+                <i class="fa-solid fa-stopwatch"></i>
+                Pomodoro Study Timer
+            </h3>
+
+            <div class="timer">
+
+                <div class="timer-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <p class="muted">
+                    Focus on one task at a time.
+                </p>
+
+                <h1 id="mainClock">25:00</h1>
+
+                <button class="btn" onclick="startTimer()">
+                    <i class="fa-solid fa-play"></i>
+                    Start
+                </button>
+
+                <button class="btn secondary" onclick="pauseTimer()">
+                    <i class="fa-solid fa-pause"></i>
+                    Pause
+                </button>
+
+                <button class="btn secondary" onclick="resetTimer()">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Reset
+                </button>
+
+                <p class="muted" style="margin-top:25px">
+                    25 Minutes Focus • 5 Minutes Break
+                </p>
+
+                <button class="btn secondary"
+                        onclick="setTimer(25)">
+                    Focus 25 min
+                </button>
+
+                <button class="btn secondary"
+                        onclick="setTimer(5)">
+                    Break 5 min
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer class="footer">
+        <i class="fa-solid fa-graduation-cap"></i>
+        StudyFlow © 2026 | Smart Learning Management
+    </footer>
+
+</main>
+</div>
+
+
+<script>
+
+// =================================
+// DATA STORAGE
+// =================================
+
+let subjects = JSON.parse(localStorage.getItem('subjects')) || [
+    {name:'Programming',progress:70},
+    {name:'Database Management',progress:55},
+    {name:'Mathematics',progress:40},
+    {name:'Computer Networks',progress:65}
+];
+
+let tasks = JSON.parse(localStorage.getItem('tasks')) || [
+    {name:'Read programming notes',done:false},
+    {name:'Complete database exercises',done:false},
+    {name:'Revise mathematics',done:true}
+];
+
+let notes = JSON.parse(localStorage.getItem('notes')) || [];
+
+let totalMinutes =
+Number(localStorage.getItem('totalMinutes')) || 0;
+
+
+// =================================
+// SAVE DATA
+// =================================
+
+function save() {
+
+    localStorage.setItem('subjects',
+        JSON.stringify(subjects));
+
+    localStorage.setItem('tasks',
+        JSON.stringify(tasks));
+
+    localStorage.setItem('notes',
+        JSON.stringify(notes));
+
+    localStorage.setItem('totalMinutes',
+        totalMinutes);
+}
+
+
+// =================================
+// PAGE NAVIGATION
+// =================================
+
+function showPage(id,element) {
+
+    document.querySelectorAll('.page')
+        .forEach(p=>p.classList.remove('active'));
+
+    document.getElementById(id)
+        .classList.add('active');
+
+    document.querySelectorAll('.nav a')
+        .forEach(a=>a.classList.remove('active'));
+
+    if(element) {
+        element.classList.add('active');
+    }
+
+    let titles = {
+        dashboard:'Dashboard',
+        subjects:'My Subjects',
+        tasks:'My Tasks',
+        notes:'My Notes',
+        timer:'Study Timer'
+    };
+
+    document.getElementById('pageTitle').innerText =
+        titles[id];
+}
+
+
+// =================================
+// DARK MODE
+// =================================
+
+function toggleTheme() {
+
+    document.body.classList.toggle('dark');
+
+    localStorage.setItem(
+        'dark',
+        document.body.classList.contains('dark')
+    );
+}
+
+if(localStorage.getItem('dark') === 'true') {
+    document.body.classList.add('dark');
+}
+
+
+// =================================
+// SUBJECT MANAGEMENT
+// =================================
+
+function renderSubjects() {
+
+    let html = '';
+
+    subjects.forEach((s,i)=>{
+
+        html += `
+        <div class="subject">
+
+            <div class="subject-info">
+
+                <div class="subject-name">
+                    ${escapeHTML(s.name)}
+                </div>
+
+                <div class="progress">
+                    <div style="width:${s.progress}%"></div>
+                </div>
+
+                <div class="progress-number">
+                    ${s.progress}% completed
+                </div>
+
+            </div>
+
+            <button class="delete"
+                onclick="deleteSubject(${i})"
+                title="Delete subject">
+                <i class="fa-solid fa-trash"></i>
+            </button>
+
+        </div>
+        `;
+    });
+
+    document.getElementById('subjectList').innerHTML =
+        html || 'No subjects added yet.';
+
+    document.getElementById('dashboardSubjects').innerHTML =
+        html || 'Add your first subject.';
+
+    document.getElementById('subjectCount').innerText =
+        subjects.length;
+}
+
+
+function addSubject() {
+
+    let input = document.getElementById('subjectInput');
+
+    let name = input.value.trim();
+
+    if(!name) {
+        alert('Please enter a subject name.');
+        return;
+    }
+
+    subjects.push({
+        name:name,
+        progress:0
+    });
+
+    input.value = '';
+
+    save();
+    renderAll();
+}
+
+
+function deleteSubject(i) {
+
+    if(confirm('Delete this subject?')) {
+
+        subjects.splice(i,1);
+
+        save();
+        renderAll();
+    }
+}
+
+
+// =================================
+// TASK MANAGEMENT
+// =================================
+
+function renderTasks() {
+
+    let html = '';
+
+    tasks.forEach((t,i)=>{
+
+        html += `
+        <div class="task ${t.done?'done':''}">
+
+            <input type="checkbox"
+                ${t.done?'checked':''}
+                onchange="toggleTask(${i})">
+
+            <span>${escapeHTML(t.name)}</span>
+
+            <button class="delete"
+                onclick="deleteTask(${i})">
+
+                <i class="fa-solid fa-trash"></i>
+
+            </button>
+
+        </div>
+        `;
+    });
+
+    document.getElementById('taskList').innerHTML =
+        html || 'No tasks available.';
+
+    document.getElementById('taskCount').innerText =
+        tasks.filter(t=>t.done).length;
+}
+
+
+function addTask() {
+
+    let input = document.getElementById('taskInput');
+
+    let name = input.value.trim();
+
+    if(!name) {
+        alert('Please enter a task.');
+        return;
+    }
+
+    tasks.push({
+        name:name,
+        done:false
+    });
+
+    input.value = '';
+
+    save();
+    renderAll();
+}
+
+
+function toggleTask(i) {
+
+    tasks[i].done = !tasks[i].done;
+
+    save();
+    renderAll();
+}
+
+
+function deleteTask(i) {
+
+    tasks.splice(i,1);
+
+    save();
+    renderAll();
+}
+
+
+// =================================
+// NOTES MANAGEMENT
+// =================================
+
+function renderNotes() {
+
+    let html = '';
+
+    notes.forEach((n,i)=>{
+
+        html += `
+        <div class="note">
+
+            <button class="delete"
+                onclick="deleteNote(${i})">
+
+                <i class="fa-solid fa-trash"></i>
+
+            </button>
+
+            <h3>
+                <i class="fa-solid fa-file-lines"
+                   style="color:var(--primary)"></i>
+                ${escapeHTML(n.title)}
+            </h3>
+
+            <p class="muted">
+                ${escapeHTML(n.content)}
+            </p>
+
+        </div>
+        `;
+    });
+
+    document.getElementById('notesList').innerHTML =
+        html || '<p class="muted">No saved notes yet.</p>';
+
+    document.getElementById('noteCount').innerText =
+        notes.length;
+}
+
+
+function addNote() {
+
+    let title =
+        document.getElementById('noteTitle').value.trim();
+
+    let content =
+        document.getElementById('noteContent').value.trim();
+
+    if(!title || !content) {
+        alert('Please enter a title and note.');
+        return;
+    }
+
+    notes.push({
+        title:title,
+        content:content
+    });
+
+    document.getElementById('noteTitle').value = '';
+    document.getElementById('noteContent').value = '';
+
+    save();
+    renderAll();
+}
+
+
+function deleteNote(i) {
+
+    if(confirm('Delete this note?')) {
+
+        notes.splice(i,1);
+
+        save();
+        renderAll();
+    }
+}
+
+
+// =================================
+// POMODORO TIMER
+// =================================
+
+let seconds = 25*60;
+let timer = null;
+let sessionDuration = 25*60;
+let sessionType = 'focus';
+
+function updateClock() {
+
+    let min = String(
+        Math.floor(seconds/60)
+    ).padStart(2,'0');
+
+    let sec = String(
+        seconds%60
+    ).padStart(2,'0');
+
+    let time = min+':'+sec;
+
+    document.getElementById('mainClock').innerText = time;
+
+    document.getElementById('dashClock').innerText = time;
+}
+
+
+function startTimer() {
+
+    if(timer) return;
+
+    timer = setInterval(()=>{
+
+        if(seconds > 0) {
+
+            seconds--;
+
+            updateClock();
+
+        } else {
+
+            pauseTimer();
+
+            if(sessionType === 'focus') {
+
+                totalMinutes += sessionDuration/60;
+
+                save();
+                renderAll();
+
+                alert('Focus session completed! Great work.');
+
+            } else {
+
+                alert('Break completed! Ready to focus again?');
+
+            }
+        }
+
+    },1000);
+}
+
+
+function pauseTimer() {
+
+    clearInterval(timer);
+
+    timer = null;
+}
+
+
+function resetTimer() {
+
+    pauseTimer();
+
+    sessionType = 'focus';
+    sessionDuration = 25*60;
+    seconds = sessionDuration;
+
+    updateClock();
+}
+
+
+function setTimer(minutes) {
+
+    pauseTimer();
+
+    sessionType = minutes === 5 ? 'break' : 'focus';
+
+    sessionDuration = minutes*60;
+
+    seconds = sessionDuration;
+
+    updateClock();
+}
+
+
+// =================================
+// SAFE HTML DISPLAY
+// =================================
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g,c=>({
+
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+
+    })[c]);
+}
+
+
+// =================================
+// DASHBOARD UPDATE
+// =================================
+
+function renderAll() {
+
+    renderSubjects();
+
+    renderTasks();
+
+    renderNotes();
+
+    let hours = Math.floor(totalMinutes/60);
+
+    let minutes = totalMinutes%60;
+
+    document.getElementById('studyHours').innerText =
+        hours > 0
+        ? hours+' hr '+minutes+' min'
+        : minutes+' min';
+}
+
+
+// INITIALIZE APPLICATION
+
+renderAll();
+
+updateClock();
+
+</script>
+
+</body>
+</html>
